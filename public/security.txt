@@ -20,7 +20,7 @@
 
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://nochaos.org/.well-known/security.txt
-Canonical: https://nochaos.org/security.txt
-Policy: https://nochaos.org/vulnerability-disclosure-policy
-Acknowledgments: https://nochaos.org/security-acknowledgements
+Canonical: https://freeforcharity.github.io/FFC-EX-nochaos.org/.well-known/security.txt
+Canonical: https://freeforcharity.github.io/FFC-EX-nochaos.org/security.txt
+Policy: https://freeforcharity.github.io/FFC-EX-nochaos.org/vulnerability-disclosure-policy
+Acknowledgments: https://freeforcharity.github.io/FFC-EX-nochaos.org/security-acknowledgements

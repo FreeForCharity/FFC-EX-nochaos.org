@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
   shortDescription:
     'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
-  url: 'https://nochaos.org',
+  url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: '',
   keywords: ['NO CHAOS INC.'],
