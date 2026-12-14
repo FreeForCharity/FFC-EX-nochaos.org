@@ -14,7 +14,12 @@
 // covers rather more: every captured page, not eight template ones.
 import fs from 'fs'
 import path from 'path'
-import sitemap, { routes, discoverExportedPages, PUBLIC_DIR } from '../../src/app/sitemap'
+import sitemap, {
+  routes,
+  discoverExportedPages,
+  appRoutes,
+  PUBLIC_DIR,
+} from '../../src/app/sitemap'
 import { siteConfig } from '../../src/lib/site.config'
 
 describe('sitemap.ts', () => {
@@ -75,5 +80,21 @@ describe('sitemap.ts', () => {
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
     const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
     expect(topLevel).toBe(onDisk)
+  })
+
+  // The policy pages are app routes, so the public/ walk misses them; they
+  // must still be advertised, with the trailing slash the site serves.
+  it('lists every policy app route with a trailing slash', () => {
+    const urls = sitemap().map((e) => e.url)
+    for (const p of appRoutes()) {
+      expect(urls.some((u) => u.endsWith(`${p}/`))).toBe(true)
+    }
+    expect(appRoutes()).toContain('/privacy-policy')
+  })
+
+  it('never doubles a slash in a URL path', () => {
+    for (const e of sitemap()) {
+      expect(new URL(e.url).pathname.includes('//')).toBe(false)
+    }
   })
 })

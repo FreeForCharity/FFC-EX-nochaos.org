@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -76,9 +76,45 @@ export const routes: readonly SitemapEntry[] = discoverExportedPages()
     priority: path === '/' ? 1.0 : 0.5,
   }))
 
+// A captured page that tells crawlers not to index it (WP login, author and
+// category archives) must not be advertised in the sitemap either.
+export function isNoindex(path: string): boolean {
+  const file = join(PUBLIC_DIR, path === '/' ? '' : path, 'index.html')
+  try {
+    return /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(readFileSync(file, 'utf8'))
+  } catch {
+    return false
+  }
+}
+
+export const APP_DIR = join(process.cwd(), 'src', 'app')
+
+// The policy pages are real Next app routes (src/app/<slug>/page.tsx), not
+// files under public/, so the public/ walk never sees them.
+export function appRoutes(dir: string = APP_DIR): string[] {
+  let entries: Dirent[]
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  return entries
+    .filter((e) => e.isDirectory() && !/^[._(]/.test(e.name))
+    .filter((e) => existsSync(join(dir, e.name, 'page.tsx')))
+    .map((e) => `/${e.name}`)
+    .sort()
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  return routes.map((entry) => ({
+  const listed = new Set(routes.map((r) => r.path))
+  const entries: SitemapEntry[] = [
+    ...routes.filter((r) => !isNoindex(r.path)),
+    ...appRoutes()
+      .filter((p) => !listed.has(p))
+      .map((path) => ({ path, changeFrequency: 'yearly' as const, priority: 0.3 })),
+  ]
+  return entries.map((entry) => ({
     url: siteUrl(entry.path),
     lastModified: now,
     changeFrequency: entry.changeFrequency,
