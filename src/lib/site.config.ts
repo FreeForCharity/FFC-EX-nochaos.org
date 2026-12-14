@@ -207,14 +207,21 @@ export const siteConfig: SiteConfig = {
     'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'adwebb@nochaos.org',
   keywords: ['NO CHAOS INC.'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
   ein: '',
-  phone: { display: '', tel: '' },
-  addresses: [],
+  phone: { display: '866-662-6247', tel: '+18666626247' },
+  addresses: [
+    {
+      label: 'Address',
+      lines: ['4607 Library Rd.', 'Bethel Park, PA 15102'],
+      mapUrl:
+        'https://www.google.com/maps/search/?api=1&query=4607+Library+Rd+Bethel+Park+PA+15102',
+    },
+  ],
   taxStatusLabel: '',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
@@ -225,17 +232,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['ein', 'guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
