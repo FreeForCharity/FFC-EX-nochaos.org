@@ -21,7 +21,7 @@ import pathlib, re, sys
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
 SRC_DEAD = re.compile(r'plugins/give/|plugins/gutenberg/build/scripts/|wp-includes/js/dist/|/js/dist/vendor/')
 INLINE_DEAD = re.compile(r'wp\.i18n\.setLocaleData|wp\.apiFetch|WP_DATA_USER_|moment\.updateLocale|wp\.date\.setSettings|persistenceLayer|give_global_vars|giveDonorDashboardData|wpforms_settings|GiveDonationSummaryData|sequoiaTemplateOptions|giveApiSettings|give_scripts')
-SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script\s*>\s*', re.S | re.I)
+SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script[^>]*>\s*', re.S | re.I)
 GIVE_ONLY = ['donations/donation-form', 'donation-confirmation', 'donation-failed', 'donor-dashboard', 'give']
 
 def keep(m):
