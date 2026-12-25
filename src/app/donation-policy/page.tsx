@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { siteConfig } from '@/lib/site.config'
+import { siteConfig, sitePath } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import ContactEmail from '@/components/policy/ContactEmail'
@@ -87,10 +87,10 @@ export default function DonationPolicy() {
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
             {name} gratefully accepts gifts of money. This website does not take payments: our{' '}
-            <a href="/donate/">Donate page</a> says how to reach us about a gift. Gifts of
-            securities, real estate, vehicles or other property, and in-kind goods or services are
-            considered case by case: please contact us before making one so we can confirm we are
-            able to accept it.
+            <a href={sitePath('/donate/')}>Donate page</a> says how to reach us about a gift. Gifts
+            of securities, real estate, vehicles or other property, and in-kind goods or services
+            are considered case by case: please contact us before making one so we can confirm we
+            are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage
@@ -100,8 +100,8 @@ export default function DonationPolicy() {
           <h2 className={h2}>Receipts and Acknowledgment</h2>
           <p>
             When you contact us about a gift, we will tell you how to give and how it will be
-            acknowledged. Please keep your receipt with your records. If you do not receive one, or
-            need a copy, contact us.
+            acknowledged. Please keep your{taxExempt ? ' receipt for tax purposes' : ' receipt'}{' '}
+            with your records. If you do not receive one, or need a copy, contact us.
           </p>
 
           <h2 className={h2}>Refunds</h2>
