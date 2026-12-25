@@ -27,6 +27,9 @@ main p,main li{overflow-wrap:break-word}
 main li>h2{font-size:1.5rem}
 }
 @media (min-width:782px) and (max-width:1099px){
+header.wp-block-template-part .wp-block-columns:has(.wp-block-site-logo)>.wp-block-column:first-child{flex:0 0 114px!important}
+header.wp-block-template-part .wp-block-columns:has(.wp-block-site-logo)>.wp-block-column:last-child{flex:1 1 0!important;min-width:0}
+header.wp-block-template-part .wp-block-navigation__container{column-gap:14px!important}
 .page-id-78 main>.entry-content>.wp-block-columns>.wp-block-column{align-self:stretch!important}
 .page-id-78 main>.entry-content>.wp-block-columns>.wp-block-column>.wp-block-group{height:100%;box-sizing:border-box;padding-left:12px!important;padding-right:12px!important}
 .page-id-78 main a[href^="mailto:"]{white-space:nowrap}

@@ -1,5 +1,6 @@
 {
   "skip": [
+    "^https://apps\\.irs\\.gov/app/eos/$",
     "^https://ffcworkingsite1\\.org/.*",
     "^https://github.com/(?!FreeForCharity/FFC_Single_Page_Template).*",
     "^https://([a-z0-9-]+\\.)?linkedin\\.com/.*",

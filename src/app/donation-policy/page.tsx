@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { siteConfig } from '@/lib/site.config'
+import { siteConfig, sitePath } from '@/lib/site.config'
 import { pageMetadata } from '@/lib/pageMetadata'
 import ContactDetails from '@/components/policy/ContactDetails'
 import ContactEmail from '@/components/policy/ContactEmail'
@@ -86,10 +86,11 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Gifts We Accept</h2>
           <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} gratefully accepts gifts of money. This website does not take payments: our{' '}
+            <a href={sitePath('/donate/')}>Donate page</a> says how to reach us about a gift. Gifts
+            of securities, real estate, vehicles or other property, and in-kind goods or services
+            are considered case by case: please contact us before making one so we can confirm we
+            are able to accept it.
           </p>
           <p>
             {name} may decline any gift that does not fit its mission, that it cannot use or manage
@@ -98,10 +99,9 @@ export default function DonationPolicy() {
 
           <h2 className={h2}>Receipts and Acknowledgment</h2>
           <p>
-            Donations are processed securely through our payment partners. You will receive a
-            {taxExempt ? ' receipt for tax purposes' : ' receipt'} by email after your donation is
-            processed; gifts made by mail or in person are acknowledged in writing. Please keep your
-            receipt with your records. If you do not receive one, or need a copy, contact us.
+            When you contact us about a gift, we will tell you how to give and how it will be
+            acknowledged. Please keep your{taxExempt ? ' receipt for tax purposes' : ' receipt'}{' '}
+            with your records. If you do not receive one, or need a copy, contact us.
           </p>
 
           <h2 className={h2}>Refunds</h2>
@@ -123,7 +123,7 @@ export default function DonationPolicy() {
           <p>
             Information you give us when you donate is used to process and acknowledge your gift and
             to keep the records the law requires. It is stored securely and is not shared with third
-            parties except the payment partners that process your donation, or as required by law.
+            parties except any payment service used to process your donation, or as required by law.
             Our <Link href="/privacy-policy">Privacy Policy</Link> explains how we handle personal
             information.
           </p>
