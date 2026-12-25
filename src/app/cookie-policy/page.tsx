@@ -102,8 +102,8 @@ export default function CookiePolicy() {
           <h3 className={h3}>4.1 Cookie Notice</h3>
           <p className={p}>
             When you first visit our website, you&apos;ll see a cookie notice where you can accept
-            or decline. You can change your answer at any time with the Cookie settings link at the
-            bottom of the page.
+            or decline. You can change your answer at any time with the Cookie Preferences link at
+            the bottom of the page.
           </p>
           <h3 className={h3}>4.2 Browser Settings</h3>
           <p className={p}>
