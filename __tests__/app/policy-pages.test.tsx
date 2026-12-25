@@ -84,7 +84,9 @@ describe('Policy page rendering', () => {
     expect(container.textContent).toContain(
       siteConfig.taxStatusLabel.trim()
         ? `${siteConfig.name} is a qualified 501(c)(3) nonprofit organization${einClause}.`
-        : `${siteConfig.name}${einClause} has not yet received IRS recognition`
+        : einClause
+          ? `${siteConfig.name}${einClause} was recognized by the IRS as a 501(c)(3) organization`
+          : `${siteConfig.name} has not yet received IRS recognition`
     )
   })
 

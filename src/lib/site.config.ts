@@ -197,14 +197,14 @@ export const siteConfig: SiteConfig = {
   name: 'NO CHAOS INC.',
   tagline: 'NO CHAOS INC.',
   mission:
-    'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
+    'NO CHAOS Inc. engages disadvantaged young people in skill development, high school equivalency education and community service through building low-income housing.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
+    'NO CHAOS Inc. engages disadvantaged young people in skill development, high school equivalency education and community service through building low-income housing.',
   shortDescription:
-    'NO CHAOS Inc In a world full of untapped potential, there are those who rise above the challenges and embrace their true leadership potential. Welcome to Le ...',
+    'NO CHAOS Inc. engages disadvantaged young people in skill development, high school equivalency education and community service through building low-income housing.',
   url: 'https://nochaos.org',
   twitterHandle: '',
   contactEmail: 'adwebb@nochaos.org',
@@ -212,7 +212,7 @@ export const siteConfig: SiteConfig = {
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
-  ein: '',
+  ein: '83-3595175',
   phone: { display: '866-662-6247', tel: '+18666626247' },
   addresses: [
     {
@@ -232,7 +232,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: ['ein', 'guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
+  pending: ['guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lay out the header and buttons for phones and small tablets. Idempotent.
+"""Lay out the header, buttons and policy pages, mostly for phones. Idempotent.
 
 Usage: nc-phone-layout.py <public-dir>
 
@@ -25,9 +25,23 @@ main .wp-block-column>.wp-block-image.alignright{float:none;margin-left:0!import
 main .wp-block-column>.wp-block-image.alignright img{width:100%}
 main p,main li{overflow-wrap:break-word}
 main li>h2{font-size:1.5rem}
+}
+@media (min-width:782px) and (max-width:1099px){
+.page-id-78 main>.entry-content>.wp-block-columns>.wp-block-column{align-self:stretch!important}
+.page-id-78 main>.entry-content>.wp-block-columns>.wp-block-column>.wp-block-group{height:100%;box-sizing:border-box;padding-left:12px!important;padding-right:12px!important}
+.page-id-78 main a[href^="mailto:"]{white-space:nowrap}
+}
 #ffc-standard-footer nav a{display:inline-block;white-space:nowrap}
-}"""
+a.nc-tel{color:inherit;text-decoration:none;white-space:nowrap}
+#ffc-policy-content h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.25;overflow-wrap:break-word}
+#ffc-policy-content h2{font-size:1.4rem;line-height:1.3;margin:1.6em 0 .6em}
+#ffc-policy-content h3{font-size:1.15rem;line-height:1.35;margin:1.3em 0 .5em}
+#ffc-policy-content li>h2{margin:0}"""
 STYLE = '<style id="ffc-nc-phone">' + CSS.replace('\n', '') + '</style>'
+
+def TEL(m):
+    return '<a class="nc-tel" href="tel:+18666626247">' + m.group(0) + '</a>'
+
 
 root = pathlib.Path(sys.argv[1]).resolve()
 changed = 0
@@ -37,6 +51,11 @@ for page in root.rglob('*.html'):
         continue
     new = re.sub(r'<style id="ffc-nc-phone">.*?</style>', '', text, flags=re.S)
     new = new.replace('</head>', STYLE + '</head>', 1)
+    # Plain-text phone numbers cannot be tapped, and break across two lines.
+    head, body = new.split('<body', 1)
+    body = re.sub(r'(?<!">)<strong>866-662-6247</strong>|(?<=at )866-662-6247', TEL, body)
+    body = re.sub(r'(?<=at )(<a class="nc-tel"[^>]*>[^<]*</a>) Our', r'\1. Our', body)
+    new = head + '<body' + body
     if new != text:
         page.write_text(new, encoding='utf-8', errors='surrogateescape')
         changed += 1
