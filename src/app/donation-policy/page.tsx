@@ -8,7 +8,7 @@ import ContactEmail from '@/components/policy/ContactEmail'
 // The date this text last changed in substance. It merged the template's two
 // donation policies into this one (FFC footer standard: one donation policy per
 // site, branded to the site's own organization).
-const EFFECTIVE_DATE = 'October 14, 2026'
+const EFFECTIVE_DATE = 'December 25, 2026'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Donation Policy',
@@ -61,12 +61,20 @@ export default function DonationPolicy() {
               {`${einClause}.`} Donations are tax-deductible to the full extent allowed by law.
               Please consult your own tax advisor about how the law applies to your gift.
             </p>
-          ) : (
+          ) : ein ? (
+            // The IRS recognized this charity in August 2019, but its search
+            // does not list it as eligible for deductible gifts (Dec 25, 2026).
             <p>
               {name}
-              {einClause} has not yet received IRS recognition as a 501(c)(3) organization, so
-              donations may not be tax-deductible. Please consult a tax advisor before claiming a
-              deduction.
+              {einClause} was recognized by the IRS as a 501(c)(3) organization in 2019. Donations
+              may not be tax-deductible, so please check its current status with the IRS{' '}
+              <a href="https://apps.irs.gov/app/eos/">Tax Exempt Organization Search</a> or ask a
+              tax advisor before claiming a deduction.
+            </p>
+          ) : (
+            <p>
+              {name} has not yet received IRS recognition as a 501(c)(3) organization, so donations
+              may not be tax-deductible. Please consult a tax advisor before claiming a deduction.
             </p>
           )}
 
